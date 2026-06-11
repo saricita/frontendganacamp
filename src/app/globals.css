@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --gc-background: #f7f2ee;
+  --gc-surface: #f9eee6;
+  --gc-surface-strong: #f2e2d4;
+  --gc-black: #171514;
+  --gc-orange: #f16512;
+  --gc-orange-strong: #ff7b1b;
+  --gc-orange-soft: #f7c9a4;
+  --gc-cream: #fff4ea;
+}
+
+@theme inline {
+  --color-background: var(--gc-background);
+  --color-foreground: var(--gc-black);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(241, 101, 18, 0.08), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(241, 101, 18, 0.06), transparent 30%),
+    var(--gc-background);
+  color: var(--gc-black);
+  font-family: var(--font-body), Arial, sans-serif;
+}
+
+a,
+button,
+input,
+select {
+  transition: all 180ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.gc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gc-orange);
+}
+
+.gc-kicker::before {
+  content: "";
+  display: block;
+  width: 1.8rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--gc-orange));
+}
+
+.gc-primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--gc-orange), var(--gc-orange-strong));
+  padding: 0.92rem 1.35rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  box-shadow: 0 14px 32px rgba(241, 101, 18, 0.24);
+}
+
+.gc-primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(241, 101, 18, 0.28);
+}
+
+.gc-outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(23, 21, 20, 0.14);
+  background: rgba(255, 255, 255, 0.76);
+  padding: 0.88rem 1.3rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gc-black);
+  backdrop-filter: blur(12px);
+}
+
+.gc-outline-button:hover {
+  border-color: rgba(241, 101, 18, 0.4);
+  color: var(--gc-orange);
+}
+
+.gc-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(23, 21, 20, 0.12);
+  background: #fff;
+  padding: 0.95rem 1rem;
+  font-size: 0.96rem;
+  color: var(--gc-black);
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.gc-input:focus {
+  border-color: rgba(241, 101, 18, 0.5);
+  box-shadow: 0 0 0 4px rgba(241, 101, 18, 0.1);
+}
+
+.gc-arrow-button {
+  display: flex;
+  height: 3.6rem;
+  width: 3.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 101, 18, 0.4);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--gc-orange);
+  box-shadow: 0 14px 32px rgba(17, 17, 17, 0.08);
+}
+
+.gc-arrow-button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 16px 40px rgba(241, 101, 18, 0.14);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
